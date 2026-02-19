@@ -60,7 +60,7 @@ function tb457_attach_theme_options(): void {
 function tb457_logo( string $class_name = '' ): string {
 	$logo_id = tb457_get_theme_option( 'logo' );
 
-	return wp_get_attachment_image( $logo_id, 'full', false, array( 'class' => $class_name ) );
+	return wp_get_attachment_image( $logo_id, [100, 100], false, array( 'class' => $class_name ) );
 }
 
 function tb457_requisites( bool $br = true ): string {
