@@ -1,4 +1,4 @@
-@use "bootstrap/scss/bootstrap" as *;
+@use "../bs-helper" as *;
 
 .blog-list {
   --column-count: 4;

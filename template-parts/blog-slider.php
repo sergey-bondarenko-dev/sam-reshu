@@ -7,6 +7,7 @@
  */
 
 $posts = $args['posts'] ?? [];
+$image_sizes = '(max-width: 575.98px) calc(100vw - 1.5rem), (max-width: 767.98px) 262px, (max-width: 991.98px) 352px, (max-width: 1199.98px) 228px, (max-width: 1399.98px) 273px, 318px';
 
 $sliderOptions = array(
 	'slidesPerView' => 1,
@@ -32,7 +33,10 @@ $sliderOptions = array(
             <div class="swiper-wrapper justify-content-lg-center">
 				<?php foreach ( $posts as $post ): ?>
                     <div class="swiper-slide blog-slider__slide">
-						<?php get_template_part( 'template-parts/blog-item', null, [ 'post' => $post ] ); ?>
+						<?php get_template_part( 'template-parts/blog-item', null, [
+							'post'        => $post,
+							'image_sizes' => $image_sizes,
+						] ); ?>
                     </div>
 				<?php endforeach;
 				wp_reset_postdata(); ?>

@@ -5,7 +5,6 @@ $slides        = $data['slides'];
 $sliderOptions = array(
 	'loop'               => $data['options']['loop'],
 	'lazyPreloadPrevNext' => 1,
-    'lazy' => true,
 );
 
 if ( $data['options']['autoplay'] ) {
@@ -35,6 +34,7 @@ if ( $data['options']['autoplay'] ) {
 						'fetchpriority' => $fetchpriority,
 						'loading'       => $loading,
 						'decoding'      => 'async',
+						'sizes'         => '100vw',
 						'alt'           => '',
 					);
 					?>
@@ -54,7 +54,8 @@ if ( $data['options']['autoplay'] ) {
 								<?php elseif ( $background_url ) : ?>
                                     <img src="<?php echo esc_url( $background_url ); ?>" width="1905" height="435"
                                          alt="" fetchpriority="<?php echo esc_attr( $fetchpriority ); ?>"
-                                         loading="<?php echo esc_attr( $loading ); ?>" decoding="async">
+                                         loading="<?php echo esc_attr( $loading ); ?>" decoding="async"
+                                         sizes="100vw">
 								<?php endif; ?>
                             </div>
                         </div>

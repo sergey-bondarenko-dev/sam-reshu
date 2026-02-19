@@ -26,9 +26,13 @@ $wrapper_classes   = apply_filters(
 );
 
 $placeholder_url = wc_placeholder_img_src();
+$main_image_sizes = '(max-width: 575.98px) calc(100vw - 1.5rem), (max-width: 767.98px) 540px, (max-width: 991.98px) 352px, (max-width: 1199.98px) 472px, (max-width: 1399.98px) 562px, 652px';
 
 $sliderOptions = array(
 	'slidesPerView' => 1,
+	'pagination' => array(
+		'el' => '#productGalleryPagination',
+	),
 	'thumbs'        => array(
 		'swiper' => array(
 			'el'            => '#productThumbs',
@@ -54,14 +58,22 @@ $sliderOptions = array(
          data-js-slider-options="<?php echo esc_attr( json_encode( $sliderOptions ) ); ?>">
         <div class="product-gallery__wrapper woocommerce-product-gallery__wrapper swiper-wrapper">
 			<?php if ( ! empty( $attachment_ids ) ) : ?>
-				<?php foreach ( $attachment_ids as $attachment_id ) : ?>
+				<?php foreach ( $attachment_ids as $index => $attachment_id ) : ?>
                     <div class="swiper-slide">
-                        <a href="<?php echo wp_get_attachment_image_src( $attachment_id, 'large' )[0] ?>"
+						<?php $full_image = wp_get_attachment_image_url( $attachment_id, 'large' ); ?>
+						<?php $is_first_image = 0 === $index; ?>
+                        <a href="<?php echo esc_url( $full_image ?: $placeholder_url ); ?>"
                            data-fslightbox>
 							<?php echo wp_get_attachment_image( $attachment_id,
 								'woocommerce_single',
 								false,
-								[ 'class' => 'img-fluid' ] ); ?>
+								[
+									'class'         => 'img-fluid',
+									'sizes'         => $main_image_sizes,
+									'fetchpriority' => $is_first_image ? 'high' : 'auto',
+									'loading'       => $is_first_image ? 'eager' : 'lazy',
+									'decoding'      => 'async',
+								] ); ?>
                         </a>
 
                     </div>
@@ -69,11 +81,13 @@ $sliderOptions = array(
 			<?php else : ?>
                 <div class="swiper-slide">
                     <img src="<?php echo esc_url( $placeholder_url ); ?>"
-                         alt="<?php esc_attr_e( 'Нет изображения', 'woocommerce' ); ?>" class="img-fluid"/>
+                         alt="<?php esc_attr_e( 'Нет изображения', 'woocommerce' ); ?>" class="img-fluid"
+                         loading="eager" decoding="async" fetchpriority="high"
+                         sizes="<?php echo esc_attr( $main_image_sizes ); ?>"/>
                 </div>
 			<?php endif; ?>
         </div>
-        <div class="swiper-pagination"></div>
+        <div class="swiper-pagination1" id="productGalleryPagination"></div>
         <div class="swiper-button-prev">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                  class="bi bi-arrow-left-circle-fill" viewBox="0 0 16 16">

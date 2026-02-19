@@ -58,7 +58,6 @@
     "@fancyapps/ui": "^6.1.0",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.8",
-    "bootstrap-icons": "^1.13.1",
     "fslightbox": "^3.7.4",
     "photoswipe": "^5.4.4",
     "swiper": "^12.0.3"

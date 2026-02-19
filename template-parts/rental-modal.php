@@ -9,7 +9,8 @@
 
             <div class="modal-body">
                 <div class="mb-3 d-flex gap-3">
-                    <img src="" alt="" class="product-image img-fluid mb-2" style="max-height:120px;">
+                    <img src="" alt="" class="product-image img-fluid mb-2" style="max-height:120px;"
+                         loading="lazy" decoding="async">
                     <div>
                         <div class="product-name fw-semibold mb-1 h4"></div>
                         <div class="product-price fs-5">

@@ -1,5 +1,5 @@
 @use "../helpers" as *;
-@use "bootstrap/scss/bootstrap" as *;
+@use "../bs-helper" as *;
 
 .section {
   position: relative;

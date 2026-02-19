@@ -1,4 +1,4 @@
-@use "bootstrap/scss/bootstrap" as *;
+@use "../bs-helper" as *;
 @use "../helpers" as *;
 
 .modal-content {
@@ -30,32 +30,40 @@
     margin: 0 !important;
   }
 
-  .wpcf7-response-output {
-    @extend .alert;
-    @extend .alert-primary;
+  & form .wpcf7-response-output {
     margin-inline: 0;
+    padding: $alert-padding-y $alert-padding-x;
+    border: $alert-border-width solid $primary-border-subtle;
+    border-radius: $alert-border-radius;
+    color: $primary-text-emphasis;
+    background-color: $primary-bg-subtle;
 
     &:empty {
       display: none;
     }
   }
 
-  .invalid {
+  & form.invalid {
     .wpcf7-response-output {
-      @extend .alert;
-      @extend .alert-warning;
+      border-color: $warning-border-subtle;
+      color: $warning-text-emphasis;
+      background-color: $warning-bg-subtle;
     }
   }
 
-  .sent {
+  & form.sent {
     .wpcf7-response-output {
-      @extend .alert-success;
+      border-color: $success-border-subtle;
+      color: $success-text-emphasis;
+      background-color: $success-bg-subtle;
     }
   }
 
-  .failed {
+  & form.failed {
     .wpcf7-response-output {
-      @extend .alert-danger;
+      border-color: $danger-border-subtle;
+      color: $danger-text-emphasis;
+      background-color: $danger-bg-subtle;
     }
   }
 }

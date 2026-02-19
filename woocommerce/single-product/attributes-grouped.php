@@ -68,12 +68,17 @@ $grouped = array_reverse( $grouped );
 		<?php foreach ( $grouped as $group_data ) :
 			$group = $group_data['term'];
 			$image_id = tb457_get_term_meta( $group->term_id, 'image' );
-			$image_url = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : '';
 			?>
             <div class="product-attributes__group">
                 <div class="product-attributes__group-header">
-					<?php if ( $image_url ) : ?>
-                        <img class="product-attributes__icon" src="<?php echo esc_url( $image_url ); ?>" alt="">
+					<?php if ( $image_id ) : ?>
+						<?php echo wp_get_attachment_image( $image_id, array( 24, 24 ), false, array(
+							'class'    => 'product-attributes__icon',
+							'alt'      => '',
+							'sizes'    => '24px',
+							'loading'  => 'lazy',
+							'decoding' => 'async',
+						) ); ?>
 					<?php endif; ?>
                     <h3 class="product-attributes__group-title h3 mb-0"><?php echo esc_html( $group->name ); ?></h3>
                 </div>

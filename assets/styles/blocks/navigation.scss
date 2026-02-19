@@ -1,5 +1,5 @@
 @use "../helpers" as *;
-@use "bootstrap/scss/bootstrap" as *;
+@use "../bs-helper" as *;
 
 .navigation {
   position: sticky;
@@ -99,6 +99,12 @@
 
   &__mobile {
     display: none;
+
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
     @include media-breakpoint-down(lg) {
       display: flex;

@@ -1,6 +1,9 @@
 import "./main.scss";
 import Slider from "./scripts/Slider";
-import { Dropdown } from "bootstrap";
+import Dropdown from "bootstrap/js/dist/dropdown";
+import "bootstrap/js/dist/modal";
+import "bootstrap/js/dist/offcanvas";
+import "bootstrap/js/dist/collapse";
 
 if (window.fslightbox) {
   import("fslightbox");

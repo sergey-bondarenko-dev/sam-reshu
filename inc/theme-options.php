@@ -60,7 +60,12 @@ function tb457_attach_theme_options(): void {
 function tb457_logo( string $class_name = '' ): string {
 	$logo_id = tb457_get_theme_option( 'logo' );
 
-	return wp_get_attachment_image( $logo_id, [100, 100], false, array( 'class' => $class_name ) );
+	return wp_get_attachment_image( $logo_id, [ 100, 100 ], false, array(
+		'class'    => $class_name,
+		'sizes'    => '100px',
+		'decoding' => 'async',
+		'loading'  => 'eager',
+	) );
 }
 
 function tb457_requisites( bool $br = true ): string {
@@ -101,16 +106,32 @@ function tb457_socials( string $class_name = '' ): string {
 
 	$html = '';
 	foreach ( $socials as $social ) {
+		$icon_id = intval( $social['icon_id'] ?? 0 );
+		if ( ! $icon_id ) {
+			continue;
+		}
+
+		$icon = wp_get_attachment_image( $icon_id, array( 44, 44 ), false, array(
+			'alt'      => '',
+			'sizes'    => '44px',
+			'loading'  => 'lazy',
+			'decoding' => 'async',
+		) );
+
+		if ( ! $icon ) {
+			continue;
+		}
+
 		$html .= sprintf(
 			"
 					<a href='%s' class='%s' aria-label='%s' title='%s'>
-						<img src='%s' width='44' height='44' alt=''>
+						%s
 					</a>\n",
-			$social['link'],
-			$class_name,
-			$social['label'],
-			$social['label'],
-			wp_get_attachment_image_src( $social['icon_id'], 'full' )[0]
+			esc_url( $social['link'] ),
+			esc_attr( $class_name ),
+			esc_attr( $social['label'] ),
+			esc_attr( $social['label'] ),
+			$icon
 		);
 	}
 
@@ -129,7 +150,10 @@ function tb457_footer_links( string $class_name = '' ): string {
 			$class_name,
 			$link['label'],
 			$link['label'],
-			wp_get_attachment_image( $link['icon_id'], 'full' )
+			wp_get_attachment_image( $link['icon_id'], 'full', false, array(
+				'loading'  => 'lazy',
+				'decoding' => 'async',
+			) )
 		);
 	}
 

@@ -1,10 +1,6 @@
-@use "bootstrap/scss/bootstrap";
+@use "styles/bs";
 @use "styles/variables";
 @use "styles/global";
-
-@use "bootstrap-icons/font/bootstrap-icons" with (
-  $bootstrap-icons-font-dir: "../node_modules/bootstrap-icons/font/fonts"
-);
 
 @use "styles/blocks/header";
 @use "styles/blocks/icon-text";

@@ -14,9 +14,7 @@ class Slider {
   constructor(element: HTMLElement) {
     this.rootElement = element;
 
-    const options: SwiperOptions = JSON.parse(this.rootElement.dataset.jsSliderOptions ?? '{}') ?? {};
-
-    this._swiper = new Swiper(this.rootElement, {
+    const options: SwiperOptions = {
       navigation: {
         nextEl: '.swiper-button-next',
         prevEl: '.swiper-button-prev',
@@ -32,9 +30,13 @@ class Slider {
         paginationBulletMessage: "Перейти к слайду {{index}}",
         prevSlideMessage: "Предыдущий слайд",
       },
-      ...options,
+      ...(JSON.parse(this.rootElement.dataset.jsSliderOptions ?? '{}') ?? {}),
       modules: [Navigation, Pagination, A11y, Autoplay, Thumbs],
-    });
+    };
+
+    console.log(options);
+
+    this._swiper = new Swiper(this.rootElement, options);
   }
 
   get swiper(): Swiper {

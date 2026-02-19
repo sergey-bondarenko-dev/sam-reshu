@@ -7,6 +7,7 @@
  */
 
 $products = $args['products'] ?? array();
+$image_sizes = '(max-width: 575.98px) calc(100vw - 1.5rem), (max-width: 767.98px) 262px, (max-width: 991.98px) 229px, (max-width: 1199.98px) 309px, (max-width: 1399.98px) 273px, 318px';
 
 $sliderOptions = array(
 	'slidesPerView' => 1,
@@ -34,10 +35,11 @@ $sliderOptions = array(
     <div class="product-slider swiper"
          data-js-slider-options="<?php echo esc_attr( json_encode( $sliderOptions ) ); ?>">
         <div class="swiper-wrapper">
-			<?php foreach ( $products as $product ): ?>
+				<?php foreach ( $products as $product ): ?>
                 <div class="swiper-slide">
 					<?php get_template_part( 'template-parts/product-item', null, array(
-						'product' => $product
+						'product'     => $product,
+						'image_sizes' => $image_sizes,
 					) ); ?>
                 </div>
 			<?php endforeach; ?>

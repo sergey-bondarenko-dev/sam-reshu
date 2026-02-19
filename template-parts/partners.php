@@ -1,6 +1,7 @@
 <?php
 
 $partners = tb457_get_partners_gallery();
+$image_sizes = '(max-width: 389.98px) calc(100vw - 1.5rem), (max-width: 575.98px) calc((100vw - 3.5rem) / 2), (max-width: 767.98px) 159px, (max-width: 991.98px) 156px, (max-width: 1199.98px) 166px, (max-width: 1399.98px) 163px, 193px';
 
 $sliderOptions = array(
 	'slidesPerView'  => 1,
@@ -44,7 +45,11 @@ $sliderOptions = array(
 						$has_link = (bool) $partner['link'];
 						$link = $has_link ? esc_url( $partner['link'] ) : '';
 						$label = $has_link ? esc_attr( $partner['label'] ) : '';
-						$image = wp_get_attachment_image( $partner['logo_id'], 'medium' );
+						$image = wp_get_attachment_image( $partner['logo_id'], 'medium', false, array(
+							'sizes'    => $image_sizes,
+							'loading'  => 'lazy',
+							'decoding' => 'async',
+						) );
 						?>
                         <div class="swiper-slide d-flex justify-content-center align-items-center h-auto">
 							<?php if ( $has_link ): ?>
