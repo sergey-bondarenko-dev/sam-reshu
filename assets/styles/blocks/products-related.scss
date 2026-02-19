@@ -1,0 +1,8 @@
+@use "bootstrap/scss/bootstrap" as *;
+@use "../helpers" as *;
+
+.products-related {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}

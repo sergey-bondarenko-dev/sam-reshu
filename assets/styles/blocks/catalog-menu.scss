@@ -1,0 +1,13 @@
+@use "bootstrap/scss/bootstrap" as *;
+@use "../helpers" as *;
+
+.catalog-menu {
+  .accordion-item {
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  a.is-active {
+    color: var(--color-accent);
+  }
+}

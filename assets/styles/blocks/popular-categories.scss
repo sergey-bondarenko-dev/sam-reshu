@@ -1,0 +1,84 @@
+@use "../helpers" as *;
+@use "bootstrap/scss/bootstrap" as *;
+
+.popular-categories {
+  --column-count: 6;
+
+  @include media-breakpoint-down(xxl) {
+    --column-count: 5;
+  }
+
+  @include media-breakpoint-down(xl) {
+    --column-count: 4;
+  }
+
+  @include media-breakpoint-down(lg) {
+    --column-count: 3;
+  }
+
+  @include media-breakpoint-down(md) {
+    --column-count: 2;
+  }
+
+  &__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(var(--column-count), 1fr);
+    gap: var(--spacing-md) var(--spacing-sm);
+    padding: 0;
+    margin: 0;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--spacing-sm);
+
+    a {
+      text-decoration: none;
+
+      @include hover {
+        text-decoration: underline;
+      }
+    }
+
+    &-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      border-radius: var(--radius-md);
+      background-color: var(--color-gray);
+      overflow: hidden;
+      aspect-ratio: 1;
+
+      @include hover {
+        img {
+          scale: 1.1;
+        }
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition-duration: var(--transition-duration-longer);
+      }
+    }
+
+    &-title {
+      margin: 0;
+      flex-grow: 1;
+
+      a {
+        overflow-wrap: anywhere;
+      }
+    }
+
+    &-link {
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      text-decoration: underline;
+    }
+  }
+}

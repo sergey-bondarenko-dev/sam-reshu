@@ -1,0 +1,49 @@
+@use "bootstrap/scss/bootstrap" as *;
+@use "../helpers" as *;
+
+.product-item {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacing-sm);
+  height: 100%;
+
+  &__image {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+
+    @include hover {
+      img {
+        scale: 1.1;
+      }
+    }
+
+    img {
+      display: inline-block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition-duration: var(--transition-duration-longer);
+    }
+  }
+
+  &__title {
+    margin: 0;
+
+    a {
+      text-decoration: none;
+      overflow-wrap: anywhere;
+
+      @include hover {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  &__price {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+  }
+}

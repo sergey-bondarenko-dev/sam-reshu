@@ -1,0 +1,13 @@
+@use "../helpers" as *;
+@use "bootstrap/scss/bootstrap" as *;
+
+.section {
+  position: relative;
+  padding-block: var(--section-padding-y);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--spacing-md);
+  }
+}

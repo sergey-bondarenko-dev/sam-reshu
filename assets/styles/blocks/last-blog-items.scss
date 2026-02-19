@@ -1,0 +1,12 @@
+@use "bootstrap/scss/bootstrap" as *;
+@use "../helpers" as *;
+
+.last-blog-items {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacing-md);
+
+  &__more-link {
+    align-self: center;
+  }
+}

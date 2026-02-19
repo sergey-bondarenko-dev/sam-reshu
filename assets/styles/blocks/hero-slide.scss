@@ -1,0 +1,53 @@
+@use "bootstrap/scss/bootstrap" as *;
+
+.hero-slide {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacing-md);
+  padding-block: 5rem 6rem;
+  align-items: start;
+  color: var(--color-white);
+
+  @include media-breakpoint-down(lg) {
+    padding-block: 3rem 4rem;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__description {
+    font-size: var(--font-size-2xl);
+
+    @include media-breakpoint-down(lg) {
+      font-size: var(--font-size-xl);
+    }
+  }
+
+  &__link {
+    text-transform: uppercase;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}

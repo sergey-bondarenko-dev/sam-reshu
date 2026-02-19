@@ -1,0 +1,61 @@
+@use "bootstrap/scss/bootstrap" as *;
+
+.header {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--font-size-lg);
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: var(--spacing-sm);
+  }
+
+  &__logo {
+    img {
+      width: auto;
+      max-width: 100%;
+      max-height: 100px;
+    }
+  }
+
+  &__body {
+    display: flex;
+    align-items: center;
+    column-gap: var(--spacing-xl);
+
+    @include media-breakpoint-down(xl) {
+      column-gap: var(--spacing-lg);
+    }
+  }
+
+  &__details {
+    display: flex;
+    align-items: center;
+    column-gap: var(--spacing-xl);
+
+    @include media-breakpoint-down(xl) {
+      column-gap: var(--spacing-lg);
+    }
+
+    @include media-breakpoint-down(lg) {
+      display: none;
+    }
+  }
+
+  &__soc1als {
+    display: flex;
+    align-items: center;
+    column-gap: var(--spacing-sm);
+
+    &-link {
+      text-decoration: none;
+      transition: scale var(--transition-duration);
+
+      &:hover {
+        scale: 1.05;
+      }
+    }
+  }
+}

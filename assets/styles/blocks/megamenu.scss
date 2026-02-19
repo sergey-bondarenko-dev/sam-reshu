@@ -1,0 +1,98 @@
+@use "bootstrap/scss/bootstrap" as *;
+@use "../helpers" as *;
+
+.megamenu {
+  &.dropdown {
+    & > .megamenu__list {
+      @include media-breakpoint-down(lg) {
+        display: block;
+        position: relative;
+        width: 100%;
+        text-align: center;
+        box-shadow: none !important;
+        top: 0 !important;
+        border: none !important;
+      }
+    }
+  }
+
+  & .dropend {
+    & > .megamenu__list {
+      max-height: 100vh;
+      overflow-y: auto;
+
+      @include media-breakpoint-down(lg) {
+        width: 100%;
+        position: static !important;
+        border: none !important;
+        padding-left: var(--spacing-md);
+        transform: none !important;
+
+        &.show {
+          display: block;
+        }
+      }
+    }
+  }
+
+  &__list {
+    border-radius: 0;
+    background-color: var(--color-primary);
+    width: 360px;
+
+    @include media-breakpoint-up(lg) {
+      position: absolute;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    text-align: left;
+
+    @include media-breakpoint-up(lg) {
+      @include hover {
+        color: var(--color-accent);
+
+        & > .dropdown-menu {
+          //display: block;
+        }
+      }
+    }
+
+    a {
+      display: inline-flex;
+      padding: var(--spacing-sm) var(--spacing-md);
+      text-decoration: none;
+      font-size: var(--font-size-lg);
+      font-weight: 500;
+      flex-basis: 90%;
+
+      @include media-breakpoint-down(lg) {
+        font-weight: 400;
+      }
+    }
+
+    button {
+      flex-basis: 10%;
+    }
+  }
+
+  &__toggle {
+    @include media-breakpoint-down(lg) {
+      display: none;
+    }
+  }
+
+  &__dropdown-toggle-button {
+    border: none;
+    background-color: transparent;
+    color: inherit;
+
+    @media (hover: hover) {
+      pointer-events: none;
+    }
+  }
+}

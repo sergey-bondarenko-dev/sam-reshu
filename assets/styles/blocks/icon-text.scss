@@ -1,0 +1,10 @@
+.icon-text {
+  display: flex;
+  align-items: center;
+  column-gap: var(--spacing-sm);
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+  }
+}

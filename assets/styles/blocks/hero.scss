@@ -1,0 +1,17 @@
+@use "bootstrap/scss/bootstrap" as *;
+
+.hero {
+  & &__slider-prev-button,
+  & &__slider-next-button {
+    @include media-breakpoint-down(lg) {
+      display: none;
+    }
+  }
+
+  &__slider {
+    & &-slide {
+      position: relative;
+      height: auto;
+    }
+  }
+}

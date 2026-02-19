@@ -1,0 +1,33 @@
+@use "bootstrap/scss/bootstrap";
+@use "styles/variables";
+@use "styles/global";
+
+@use "bootstrap-icons/font/bootstrap-icons" with (
+  $bootstrap-icons-font-dir: "../node_modules/bootstrap-icons/font/fonts"
+);
+
+@use "styles/blocks/header";
+@use "styles/blocks/icon-text";
+@use "styles/blocks/footer";
+@use "styles/blocks/navigation";
+@use "styles/blocks/button";
+@use "styles/blocks/megamenu";
+@use "styles/blocks/hero-slide";
+@use "styles/blocks/hero";
+@use "styles/blocks/section";
+@use "styles/blocks/popular-categories";
+@use "styles/blocks/product-item";
+@use "styles/blocks/product-list";
+@use "styles/blocks/product-slider";
+@use "styles/blocks/faq-accordion";
+@use "styles/blocks/blog-item";
+@use "styles/blocks/blog-list";
+@use "styles/blocks/last-blog-items";
+@use "styles/blocks/page";
+@use "styles/blocks/catalog";
+@use "styles/blocks/product-page";
+@use "styles/blocks/product-gallery";
+@use "styles/blocks/product-attributes";
+@use "styles/blocks/products-related";
+@use "styles/blocks/cf7";
+@use "styles/blocks/catalog-menu";

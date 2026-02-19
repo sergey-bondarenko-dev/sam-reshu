@@ -1,0 +1,19 @@
+@use "bootstrap/scss/bootstrap" as *;
+@use "../helpers" as *;
+
+.product-slider {
+  &.swiper {
+  }
+
+  .swiper-pagination {
+    display: none;
+
+    @include media-breakpoint-down(lg) {
+      display: block;
+    }
+  }
+
+  .swiper-slide {
+    height: auto;
+  }
+}

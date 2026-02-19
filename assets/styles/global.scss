@@ -1,0 +1,102 @@
+@use "bootstrap/scss/bootstrap" as *;
+
+:root,
+body,
+#page {
+  min-height: 100dvh;
+}
+
+body {
+  background-color: #eee;
+  font-size: var(--font-size-md);
+}
+
+a {
+  color: inherit;
+  transition-duration: var(--transition-duration);
+}
+
+button {
+  transition-duration: var(--transition-duration);
+}
+
+#page {
+  display: flex;
+  flex-direction: column;
+}
+
+main.content {
+  flex-grow: 1;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+.h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: 700;
+
+  @include media-breakpoint-down(lg) {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+h2,
+.h2 {
+  font-size: var(--font-size-3xl);
+  font-weight: 600;
+
+  @include media-breakpoint-down(lg) {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+h3,
+.h3 {
+  font-size: var(--font-size-2xl);
+  font-weight: 500;
+
+  @include media-breakpoint-down(lg) {
+    font-size: var(--font-size-xl);
+  }
+}
+
+.swiper .swiper-button-prev,
+.swiper .swiper-button-next {
+  color: var(--color-accent);
+
+  svg {
+    background-color: var(--color-white);
+    border-radius: 50%;
+  }
+}
+
+.swiper-thumbs {
+  .swiper-slide {
+    opacity: .5;
+    transition: all var(--transition-duration-longer);
+    cursor: pointer;
+  }
+
+  .swiper-slide-thumb-active {
+    opacity: 1;
+  }
+}
+
+iframe {
+  max-width: 100%;
+}
+
+.pagination {
+  --bs-pagination-active-bg: var(--color-primary);
+  --bs-pagination-active-border-color: var(--color-primary-darken);
+}
+
+.woocommerce-breadcrumb {
+  a {
+    overflow-wrap: anywhere;
+  }
+}
