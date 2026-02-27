@@ -29,7 +29,7 @@ $placeholder_url = wc_placeholder_img_src();
 $main_image_sizes = '(max-width: 575.98px) calc(100vw - 1.5rem), (max-width: 767.98px) 540px, (max-width: 991.98px) 352px, (max-width: 1199.98px) 472px, (max-width: 1399.98px) 562px, 652px';
 
 $sliderOptions = array(
-	'slidesPerView' => 1,
+	'slidesPerView' => 'auto',
 	'pagination' => array(
 		'el' => '#productGalleryPagination',
 	),

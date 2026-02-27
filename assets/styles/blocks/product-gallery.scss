@@ -5,6 +5,7 @@
   .swiper-slide {
     @include flex-center();
 
+    width: 100%;
     height: auto;
     aspect-ratio: 1;
     background-color: var(--color-gray);

@@ -3,6 +3,10 @@
   align-items: center;
   column-gap: var(--spacing-sm);
 
+  &__icon {
+    display: inline-flex;
+  }
+
   &__text {
     display: flex;
     flex-direction: column;

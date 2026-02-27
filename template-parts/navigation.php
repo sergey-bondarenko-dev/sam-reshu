@@ -70,13 +70,31 @@
 					<?php echo tb457_phones( 1 ); ?>
                 </div>
             </div>
-            <button class="button button--square" type="button" aria-label="Открыть меню" title="Открыть меню"
-                    data-bs-toggle="offcanvas" data-bs-target="#navigationCanvas">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                     class="bi bi-list" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
-                </svg>
-            </button>
+            
+            <div class="d-flex gap-2">
+                <button class="button button--square button--light d-block d-md-none" type="button" 
+                    aria-label="Открыть поисковое меню" title="Открыть поисковое меню"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mobileSearch"
+                    aria-controls="mobileSearch"
+                    aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" 
+                         class="bi bi-search" viewBox="0 0 16 16"
+                         style="margin-bottom: 4px;">
+                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                    </svg>
+                </button>
+                <button class="button button--square" type="button" aria-label="Открыть меню" title="Открыть меню"
+                        data-bs-toggle="offcanvas" data-bs-target="#navigationCanvas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                        class="bi bi-list" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+                    </svg>
+                </button>
+            </div>            
+        </div>
+        <div class="navigation__search collapse d-md-none" id="mobileSearch">
+            <?= do_shortcode('[ivory-search id="150" title="Custom Search Form"]'); ?>
         </div>
     </div>
 </nav>

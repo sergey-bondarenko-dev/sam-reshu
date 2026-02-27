@@ -104,13 +104,26 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-basis: 44px;
+      flex-shrink: 0;
     }
 
     @include media-breakpoint-down(lg) {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       column-gap: var(--spacing-sm);
       width: 100%;
+
+      .icon-text {
+        a {
+          white-space: nowrap;
+        }
+      }
     }
+  }
+
+  &__search {
+    margin-top: .5rem;
   }
 }

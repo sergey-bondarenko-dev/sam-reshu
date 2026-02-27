@@ -72,3 +72,65 @@ function crb_attach_post_options(): void {
 			         ) ),
 	         ) );
 }
+
+
+add_filter('gettext', function ($translated, $text, $domain) {
+    if ($domain !== 'add-search-to-menu') {
+        return $translated;
+    }
+
+    // В админке не трогаем, но AJAX на фронте оставляем.
+    if (is_admin() && !(function_exists('wp_doing_ajax') && wp_doing_ajax())) {
+        return $translated;
+    }
+
+    $map = array(
+        'Search here...'   => 'Искать...',
+        'Search'           => 'Найти',
+        'Search for:'      => 'Поиск:',
+        'Search Button'    => 'Кнопка поиска',
+        'Nothing found'    => 'Ничего не найдено',
+        'More results'     => 'Больше результатов',
+        'Category'         => 'Категория',
+        'Tag'              => 'Метка',
+        'Tagged with:'     => 'Отмечено:',
+        'Categories:'      => 'Категории:',
+        'In stock'         => 'В наличии',
+        'Out of stock'     => 'Нет в наличии',
+        'SKU:'             => 'Артикул:',
+        'Sale!'            => 'Распродажа!',
+        'Featured Icon'    => 'Иконка избранного',
+        'Search Icon Link' => 'Ссылка поиска',
+        'Search Title Link'=> 'Ссылка заголовка поиска',
+    );
+
+    return $map[$text] ?? $translated;
+}, 20, 3);
+
+// Для строк с контекстом (_ex)
+add_filter('gettext_with_context', function ($translated, $text, $context, $domain) {
+    if ($domain !== 'add-search-to-menu') {
+        return $translated;
+    }
+
+    if (is_admin() && !(function_exists('wp_doing_ajax') && wp_doing_ajax())) {
+        return $translated;
+    }
+
+    if ($text === 'By' && $context === 'Article written by') {
+        return 'Автор:';
+    }
+
+    return $translated;
+}, 20, 4);
+
+add_filter('is_ajax_fields', function ($field) {
+    if (!is_array($field)) {
+        return $field;
+    }
+
+    $field['nothing_found_text'] = 'Ничего не найдено';
+    $field['more_result_text']   = 'Больше результатов';
+
+    return $field;
+}, 20);

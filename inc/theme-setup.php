@@ -44,3 +44,26 @@ add_action( 'init', function () {
 add_filter( 'wpc_mobile_width', function () {
 	return 992;
 } );
+
+add_filter('wp_get_attachment_image_attributes', function ($attr, $attachment, $size) {
+
+    // Проверяем mime type
+    $mime = get_post_mime_type($attachment);
+    if ($mime !== 'image/svg+xml') {
+        return $attr;
+    }
+
+    // Если размер передан массивом [width, height]
+    if (is_array($size) && count($size) === 2) {
+        $width  = intval($size[0]);
+        $height = intval($size[1]);
+
+        if ($width > 0 && $height > 0) {
+            $attr['width']  = $width;
+            $attr['height'] = $height;
+        }
+    }
+
+    return $attr;
+
+}, 10, 3);

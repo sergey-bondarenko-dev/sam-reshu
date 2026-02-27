@@ -46,6 +46,17 @@ rentalModal.addEventListener('show.bs.modal', (event: Event) => {
 const dropdownElementList = document.querySelectorAll('.dropdown-toggle');
 [...dropdownElementList].map(dropdownToggleEl => new Dropdown(dropdownToggleEl));
 
+const mobileSearch = document.getElementById('mobileSearch');
+if (mobileSearch) {
+  mobileSearch.addEventListener('shown.bs.collapse', () => {
+    const searchInput = mobileSearch.querySelector<HTMLInputElement>(
+      '#is-search-input-150, .is-search-input[type="search"], input[type="search"]'
+    );
+
+    searchInput?.focus();
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   if (!window.matchMedia('(min-width: 992px)').matches) {
     return;

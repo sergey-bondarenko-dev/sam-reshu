@@ -1,4 +1,5 @@
 @use "styles/bs";
+@use "styles/bs-helper" as *;
 @use "styles/variables";
 @use "styles/global";
 
@@ -27,3 +28,16 @@
 @use "styles/blocks/products-related";
 @use "styles/blocks/cf7";
 @use "styles/blocks/catalog-menu";
+
+form.is-search-form {
+  flex: 1;
+  margin: 0 1rem;
+
+  @include media-breakpoint-down(md) {
+    margin: 0;
+  }
+}
+
+.is-search-icon {
+  padding: 0;
+}
