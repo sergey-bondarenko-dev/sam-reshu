@@ -16,10 +16,11 @@ function tb457_get_theme_contacts(): array {
 function tb457_get_publisher_schema( array $contacts ): array {
 	$logo_id  = tb457_get_theme_option( 'logo' );
 	$logo_url = $logo_id ? wp_get_attachment_image_url( $logo_id, 'full' ) : '';
+	$org_name = tb457_get_theme_option( 'org_name' ) ?: get_bloginfo( 'name' );
 
 	return [
 		'@type'     => 'Organization',
-		'name'      => tb457_get_theme_option( 'org_name' ),
+		'name'      => $org_name,
 		'url'       => home_url(),
 		'logo'      => [
 			'@type'  => 'ImageObject',
@@ -27,6 +28,7 @@ function tb457_get_publisher_schema( array $contacts ): array {
 			'width'  => 100,
 			'height' => 100,
 		],
+		'image'     => $logo_url,
 		'telephone' => $contacts['phoneMain'],
 		'email'     => $contacts['email'],
 		'address'   => [
@@ -106,22 +108,22 @@ function tb457_get_product_schema( WC_Product $product, array $contacts ): array
 	return $schema;
 }
 
-function tb457_get_category_schema( WP_Term $term, array $contacts ): array {
+function tb457_get_category_schema( WP_Term $term, array $contacts, array $products ): array {
 	$term_link = get_term_link( $term );
 
-	$products = wc_get_products( [
-		'status'   => 'publish',
-		'limit'    => 12,
-		'category' => [ $term->slug ],
-	] );
+	$item_list = array_values( array_filter( array_map( function ( $product_id, int $index ) {
+		$product = wc_get_product( $product_id );
+		if ( ! $product instanceof WC_Product ) {
+			return null;
+		}
 
-	$item_list = array_map( function ( WC_Product $p ) {
 		return [
-			'@type' => 'Product',
-			'name'  => $p->get_name(),
-			'url'   => get_permalink( $p->get_id() ),
+			'@type'    => 'ListItem',
+			'position' => $index + 1,
+			'name'     => $product->get_name(),
+			'url'      => get_permalink( $product->get_id() ),
 		];
-	}, $products );
+	}, $products, array_keys( $products ) ) ) );
 
 	return [
 		'@context'    => 'https://schema.org',

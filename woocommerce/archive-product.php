@@ -2,6 +2,8 @@
 
 get_header();
 
+global $wp_query;
+
 do_action( 'woocommerce_before_main_content' );
 do_action( 'woocommerce_shop_loop_header' );
 
@@ -11,9 +13,9 @@ $description = ob_get_clean();
 
 
 $term = get_queried_object();
-if ( $term instanceof WP_Term ) {
+if ( $term instanceof WP_Term && 'product_cat' === $term->taxonomy ) {
 	$contacts = tb457_get_theme_contacts();
-	$schema   = tb457_get_category_schema( $term, $contacts );
+	$schema   = tb457_get_category_schema( $term, $contacts, wp_list_pluck( $wp_query->posts, 'ID' ) );
 	tb457_render_schema( $schema );
 }
 
@@ -86,5 +88,3 @@ do_action( 'woocommerce_after_main_content' );
 get_footer( 'shop' );
 
 ?>
-
-
